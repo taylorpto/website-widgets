@@ -12,6 +12,7 @@ const LINKS = {
   instagram: "https://www.instagram.com/thetaylorpto",
   icareForm: "https://docs.google.com/forms/d/e/1FAIpQLScljusxpKYir_0iIrvsK-5W1PrhLOYj1pituVhJXOyKtXhvPQ/viewform",
   holidayShoppeForm: "https://docs.google.com/forms/d/e/1FAIpQLScuHstFizmMCmbU3haXV2fD3eeHJrHBGmCMmmav5wEIrPmPWw/viewform",
+  hausOfBrew: "https://www.zeffy.com/en-US/ticketing/haus-of-brew-coffee",
   website:   "https://www.taylorpto.org",
   subscribe: "../calendar/",
   email:     "board@taylorpto.org",
@@ -215,6 +216,20 @@ function shortStatus(s) {
   return "No school";
 }
 
+// Haus of Brew Drop: Monday 12/21/26, 8:30–9:30 a.m., pre-orders only, $10 per drink on Zeffy
+// (checked against the Master Calendar 12/17/26). The card disappears on its own after the last day.
+const HAUS_OF_BREW_LAST_DAY = "2026-12-21";
+function hausOfBrewCard() {
+  if (todayYmd() > HAUS_OF_BREW_LAST_DAY) return "";
+  return `<div class="card">
+      <p class="section-h" style="margin:0 0 8px">Monday, December 21 · 8:30–9:30 a.m.</p>
+      <h2 class="card-h">☕ Haus of Brew Drop at Taylor</h2>
+      <p class="small" style="margin:6px 0 8px">Pre-order your holiday drink: Gingerbread or Snowflake Latte, $10 each. <strong>Pre-orders only.</strong></p>
+      <p class="small" style="margin:0 0 14px">Families are welcome to join Mr. G and the students for a winter stroll around the school starting at 9:00 a.m.</p>
+      <a class="btn gold" href="${LINKS.hausOfBrew}" target="_blank" rel="noopener">Order your coffee</a>
+    </div>`;
+}
+
 function viewToday() {
   const t = todayYmd();
   const st = dayStatus(t);
@@ -239,6 +254,7 @@ function viewToday() {
     ${state.offline ? '<div class="offline">You\'re offline. Showing the last saved calendar.</div>' : ""}
     ${installBanner()}
     ${st.kind === "closure" || st.kind === "early" ? `<div class="card status ${st.kind}"><p class="status-sub">${esc(st.kind === "early" ? "Dismissal at " + st.sub : st.sub)}</p></div>` : ""}
+    ${hausOfBrewCard()}
 
     <h2 class="section-h">Today</h2>
     ${todays.length ? list(todays, false) : '<div class="card"><p class="empty" style="margin:0;padding:0">Nothing else on the calendar today.</p></div>'}
@@ -286,6 +302,7 @@ function viewCalendar() {
 
 function viewGive() {
   return `
+    ${hausOfBrewCard()}
     <div class="card">
       <p class="section-h" style="margin:0 0 8px">Support the Taylor PTO</p>
       <h2 class="card-h">Every dollar stays at Taylor</h2>
